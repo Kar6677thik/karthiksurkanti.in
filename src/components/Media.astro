@@ -1,0 +1,26 @@
+---
+// A project's own picture. Moving pictures (GIF, animated WebP) fall back to their
+// still poster when the visitor prefers reduced motion.
+interface Props {
+	src: string;
+	poster?: string;
+	alt: string;
+	width: number;
+	height: number;
+	eager?: boolean;
+	class?: string;
+}
+const { src, poster, alt, width, height, eager = false, class: cls } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+{
+	poster ? (
+		<picture class={cls}>
+			<source srcset={poster} media="(prefers-reduced-motion: reduce)" />
+			<img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+		</picture>
+	) : (
+		<img class={cls} src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" />
+	)
+}

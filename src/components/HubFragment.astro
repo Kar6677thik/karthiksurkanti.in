@@ -1,0 +1,55 @@
+---
+// A piece of Orbit Hub's interface, drawn in HTML: what the MCP client is offered.
+// Tool names, counts and sizes are quoted from the Orbit Hub design doc (§4, results of 19 November).
+const cores = [
+	{ app: 'slate', tools: ['search_notes', 'read_note', 'browse_library', 'capture_to_inbox', 'create_note', 'append_to_note', 'preview_note_edit', 'apply_note_edit', 'create_daily_note'] },
+	{ app: 'sprawl', tools: ['list_canvases', 'search', 'get_canvas', 'get_cards', 'create_canvas', 'add_to_canvas', 'update_cards', 'add_diagram', 'show_diagram', 'get_due_questions'] },
+	{ app: 'socrates', tools: ['get_study_tasks', 'create_quiz', 'search_questions', 'add_questions', 'check_duplicates', 'resolve_tags', 'list_pending_grades', 'submit_grades', 'create_tags'] },
+	{ app: 'heyann', tools: ['get_board', 'find_cards', 'add_cards', 'update_cards', 'whats_next', 'plan_day', 'focus', 'wallet', 'undo', 'summary'] },
+];
+const sizes = [
+	{ name: 'Every tool', tools: 113, chars: '232,396', tokens: '≈ 58k tokens', share: 100 },
+	{ name: 'Cores plus discovery', tools: 41, chars: '89,859', tokens: '≈ 22k tokens', share: 39 },
+];
+---
+
+<div class="hub" data-ui role="img" aria-label="Orbit Hub's tool list: four apps, each with a curated core of nine or ten namespaced tools, plus hub_find_tools and hub_enable. The full catalog is 113 tools, about 58k tokens; cores plus discovery are 41 tools, about 22k tokens, 39% of the size.">
+	<div class="hub__head">
+		<span class="hub__title">Orbit Hub</span>
+		<span class="hub__sub">tools offered to the client</span>
+	</div>
+	<div class="hub__apps">
+		{
+			cores.map((c) => (
+				<div class="hub__app">
+					<span class="hub__app-name">{c.app}</span>
+					<ul>
+						{c.tools.map((t) => (
+							<li>
+								{c.app}_{t}
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+	<div class="hub__disc">
+		<span>hub_find_tools</span>
+		<span>hub_enable</span>
+		<span class="hub__more">the rest on request</span>
+	</div>
+	<div class="hub__sizes">
+		{
+			sizes.map((s) => (
+				<div class="hub__size">
+					<span class="hub__size-name">{s.name}</span>
+					<span class="hub__bar"><span style={`width:${s.share}%`} /></span>
+					<span class="hub__size-val">
+						{s.tools} tools · {s.tokens}
+					</span>
+				</div>
+			))
+		}
+	</div>
+</div>

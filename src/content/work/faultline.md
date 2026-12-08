@@ -1,30 +1,29 @@
 ---
-title: faultline
-order: 5
+title: Faultline
+order: 7
 year: '2026'
 kind: Testing business rules under failure
 pitch: Tests whether backend business rules survive retries, faults and restarts, judged by the database's real state rather than HTTP status codes.
 github: https://github.com/Kar6677thik/faultline
 stack: ['Python 3.12', 'FastAPI', 'PostgreSQL 17', 'Toxiproxy', 'Docker', 'React 19']
-naive:
-  value: '2'
-  label: ₹2,000 debits for one purchase in the unsafe app
-fixed:
-  value: '1'
-  label: debit in the correct app; faultline tells them apart 20 of 20 times
+figures:
+  - value: '20 / 20'
+    label: trials each way, the unsafe app (two ₹2,000 debits) judged a failure and the correct app a pass
+  - value: '6 / 6'
+    label: planted defects caught in single-trial probes
 conditions: Windows 11 with Debian on WSL2 and Docker Engine, 14 CPUs and about 7.2 GiB in the Docker VM.
 ---
 
 ## The problem
 
-A retried or interrupted request can debit a wallet twice, leave a transfer half done or lose an update, while every HTTP status code still looks fine. faultline answers one question: under this declared failure, did my application keep its business rules, and what evidence lets me investigate?
+A retried or interrupted request can debit a wallet twice, leave a transfer half done or lose an update, while every HTTP status code still looks fine. Faultline answers one question: under this declared failure, did my application keep its business rules, and what evidence lets me investigate?
 
 It's for a backend engineer running a trusted app locally or in disposable CI, and for a reviewer who wants to examine a saved failure without rerunning it.
 
 ## The design
 
 - **Scenarios are data.** Strict YAML files are expanded into a saved plan before anything runs, with concurrency from 1 to 32, explicit retry policies, barriers and dependency gates.
-- **Rules come from the app's owner.** A small Python adapter supplies fixtures and invariants; faultline doesn't guess the business rules.
+- **Rules come from the app's owner.** A small Python adapter supplies fixtures and invariants; Faultline doesn't guess the business rules.
 - **Real faults.** A response that arrives but is hidden from the client, so it times out and retries. Database latency and disconnects through Toxiproxy. A SIGKILL and restart of the app. For transfers, a crash exactly between the debit and the credit. A fault only counts once it's confirmed as applied.
 - **Judged against the database.** Every run gets its own containers on isolated networks. A read-only observer takes full snapshots, and the verifier is never told which version of the app ran.
 - **Four honest verdicts:** pass, fail, inconclusive and error, each with its own exit code. An error never counts as a reproduction.

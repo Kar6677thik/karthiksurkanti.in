@@ -1,18 +1,22 @@
 ---
 title: CounterShift
 order: 4
+featured: true
 year: '2026'
 kind: Fraud counters and a live migration
 pitch: A fraud-counter service that answers time-windowed questions, and migrates its own storage from PostgreSQL to Redis with zero downtime.
 inspiredBy: Grab's Counter Service migration
 github: https://github.com/Kar6677thik/CounterShift
 stack: ['.NET 10', 'PostgreSQL 17', 'Redis 8', 'Lua', 'FsCheck', 'k6', 'OpenTelemetry']
-naive:
-  value: '1,050'
-  label: of 50,000 increments kept by read-modify-write
-fixed:
-  value: '50,000'
-  label: of 50,000 kept by an atomic upsert
+figures:
+  - value: '1,050 → 50,000'
+    label: of 50,000 concurrent increments kept, read-modify-write vs. an atomic upsert
+  - value: '297 → 0'
+    label: of 300 transactions deadlocked, before and after taking locks in sorted order
+  - value: '371,832'
+    label: requests during a live PostgreSQL-to-Redis migration at 600 req/s, 0 failed
+  - value: '333 ms'
+    label: to apply a config-only rollback
 conditions: Intel Core Ultra 5 225H, Docker Desktop on WSL2, with the API, both databases, Prometheus and k6 on one machine.
 charts:
   - src: /media/countershift/rehearsal.svg
@@ -49,6 +53,8 @@ CounterShift is a learning-scale rebuild of Grab's Counter Service and its zero-
 | 50 writers × 1,000 increments on one bucket | 1,050 of 50,000 kept (97.9% lost) at 1,479/s | 50,000 of 50,000 at 7,840/s |
 | 10 writers updating rows in shuffled order | 297 of 300 deadlocked, 2,970 increments lost, 282.32 s | 0 deadlocks in 0.09 s (sorted order) |
 | Switching stores by config, without migrating data | a card with 6 failed payments goes from block to allow | the phased migration keeps the decision |
+
+`SELECT … FOR UPDATE` also kept all 50,000 increments, but at 625/s, against 7,840/s for the atomic upsert.
 
 The full migration rehearsal at 600 requests a second:
 

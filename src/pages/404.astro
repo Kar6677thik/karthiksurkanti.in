@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Not found · Karthik Surkanti" description="This page doesn't exist.">
-	<section class="run-hero" aria-labelledby="nf-title">
-		<h1 id="nf-title" class="run-hero__title">Not found.</h1>
-		<p class="run-hero__lede">This page doesn't exist. The <a href="/#work">case studies</a> are a better place to start.</p>
+	<section class="page-head frame" aria-labelledby="nf-title">
+		<h1 id="nf-title" class="page-head__title lines"><span class="line"><span data-line style="--i:0">Not found</span></span></h1>
+		<div class="page-head__side">
+			<p class="page-head__lede">This page doesn't exist. The <a class="textlink" href="/#projects">projects</a> are a better place to start.</p>
+		</div>
 	</section>
 </Base>

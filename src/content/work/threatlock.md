@@ -1,18 +1,22 @@
 ---
 title: ThreatLock
-order: 1
+order: 3
+featured: true
 year: '2026'
 kind: Stolen-session response
 pitch: Detects account takeover from the activity stream, decides with each organisation's own policy, and revokes the attacker's sessions within about 200 ms.
 inspiredBy: Slack's Anomaly Event Response
 github: https://github.com/Kar6677thik/ThreatLock
 stack: ['.NET 10', 'ASP.NET Core', 'PostgreSQL 17', 'Redis 8', 'React 19', 'OpenTelemetry']
-naive:
-  value: '149.5 s'
-  label: a revoked token keeps working (2-minute tokens)
-fixed:
-  value: '14 ms'
-  label: the next request is rejected
+figures:
+  - value: '199 ms'
+    label: p95 time to revoke an attacker's sessions, over 200 simulated Tor-login attacks
+  - value: '149.5 s → next request'
+    label: how long a revoked token kept working with 2-minute JWTs, before and after the fix
+  - value: '499 → 0'
+    label: of 500 VPN users wrongly signed out, with 100 of 100 attacks still caught
+  - value: '300 / 300'
+    label: expected notifications, and no extras, over 100 injected responder crashes (532 before the fix)
 conditions: Local runs on an Intel Core Ultra 5 225H laptop with Docker Desktop.
 media:
   src: /media/threatlock/demo.gif

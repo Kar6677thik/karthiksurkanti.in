@@ -1,18 +1,17 @@
 ---
 title: Flux
-order: 3
+order: 6
 year: '2026'
 kind: Multi-tenant API gateway
 pitch: A multi-tenant API gateway whose rate limits hold across every instance, and which keeps taking payments when Redis goes down.
 inspiredBy: Razorpay's Edge gateway
 github: https://github.com/Kar6677thik/Flux
 stack: ['.NET 10', 'YARP', 'Redis 7.4', 'Lua', 'PostgreSQL 17', 'Polly', 'k6']
-naive:
-  value: '1,825'
-  label: requests let through a 610 limit by 3 gateways
-fixed:
-  value: '609'
-  label: requests let through the same limit
+figures:
+  - value: '1,825 → 609'
+    label: requests let through a 610 limit by 3 gateways, per-instance buckets vs. one shared bucket
+  - value: '100%'
+    label: of payments served in degraded mode while Redis was down; refunds refused in about 1.1 ms (p50)
 conditions: Intel Core Ultra 5 225H, Docker Desktop on WSL2, with k6 limited to 2 CPUs.
 media:
   src: /media/flux/demo.svg

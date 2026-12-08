@@ -1,23 +1,22 @@
 ---
-title: noisecut
-order: 2
+title: NoiseCut
+order: 5
 year: '2026'
 kind: Real-time alerting on a stream
 pitch: Real-time business alerting on a Kafka-compatible stream that catches real incidents within seconds and keeps one incident to one message.
 github: https://github.com/Kar6677thik/noisecut
 stack: ['.NET 10', 'Redpanda', 'PostgreSQL 17', 'k3s', 'OpenTelemetry', 'Grafana']
-naive:
-  value: '1,110'
-  label: notifications for 8 incidents in an alert storm
-fixed:
-  value: '2'
-  label: notifications for the same 8 incidents
+figures:
+  - value: '1,110 → 2'
+    label: notifications for the same 8 incidents in an alert storm
+  - value: '0'
+    label: extra alerts or duplicate webhooks over 20 engine kills at twice the normal load
 conditions: Laptop runs on Docker Desktop (14 vCPUs, 7.7 GB). The repo calls them laptop numbers, not benchmarks.
 media:
   src: /media/noisecut/demo.webp
   poster: /media/noisecut/poster.webp
-  alt: Two alerting dashboards side by side during the same storm. The naive one on the left fills with hundreds of notifications; the noisecut one on the right shows a couple of grouped incidents.
-  caption: The same 8-restaurant storm through the naive pipeline (left) and noisecut (right), at 5× speed.
+  alt: Two alerting dashboards side by side during the same storm. The naive one on the left fills with hundreds of notifications; the NoiseCut one on the right shows a couple of grouped incidents.
+  caption: The same 8-restaurant storm through the naive pipeline (left) and NoiseCut (right), at 5× speed.
   width: 1200
   height: 1432
 ---
@@ -40,7 +39,7 @@ A food-delivery platform streams order events, and declarative rules have to cat
 
 The alert storm from the demo, after 125 s:
 
-| | Naive | noisecut |
+| | Naive | NoiseCut |
 | --- | ---: | ---: |
 | Incidents detected | 8 of 8 | 8 of 8 |
 | Candidates reaching the notifier | 555 | 8 |
@@ -49,7 +48,7 @@ The alert storm from the demo, after 125 s:
 
 Engines killed mid-stream, 20 kills at twice the normal load: 21 of 21 incidents detected in 19.3–29.2 s, with 0 extra alerts and 0 duplicate webhooks out of 41 receipts.
 
-Out-of-order events, with 1% of events held back: the naive version raised 61 false "stuck pickup" alerts; noisecut raised 0. After a 120 s consumer pause and a 27,207-record backlog, the naive version fired 6 delay bursts and 1,428 false alerts; noisecut fired 0.
+Out-of-order events, with 1% of events held back: the naive version raised 61 false "stuck pickup" alerts; NoiseCut raised 0. After a 120 s consumer pause and a 27,207-record backlog, the naive version fired 6 delay bursts and 1,428 false alerts; NoiseCut fired 0.
 
 End-to-end latency with one engine:
 

@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import HubFragment from '../../components/HubFragment.astro';
 
 export async function getStaticPaths() {
 	const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -16,63 +18,81 @@ const { Content } = await render(entry);
 ---
 
 <Base title={`${d.title}: ${d.kind} · Karthik Surkanti`} description={d.pitch}>
-	<article class="case wrap">
-		<header class="case__head">
-			<p class="case__kind">{d.kind}</p>
-			<h1 class="case__title">{d.title}</h1>
-			<p class="case__pitch">{d.pitch}</p>
-			{d.status && <p class="project__status">{d.status}</p>}
+	<article class="case">
+		<header class="case__head frame">
+			<h1 class="case__title lines">
+				<span class="line"><span data-line style="--i:0">{d.title}</span></span>
+			</h1>
+			<div class="case__intro" data-reveal>
+				<p class="case__kind">{d.kind}, {d.year}</p>
+				<p class="case__pitch">{d.pitch}</p>
+				{d.status && <p class="status">{d.status}</p>}
+			</div>
 		</header>
 
-		<dl class="figures figures--case">
-			{
-				d.figures.map((f) => (
-					<div class="figure">
-						<dt class="figure__value">{f.value}</dt>
-						<dd class="figure__label">{f.label}</dd>
-					</div>
-				))
-			}
-		</dl>
-		<p class="case__conditions">Measured on: {d.conditions}</p>
-
-		<dl class="case__meta">
-			<div><dt>Year</dt><dd>{d.year}</dd></div>
-			{d.inspiredBy && <div><dt>Modelled on</dt><dd>{d.inspiredBy}</dd></div>}
-			<div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>
-			<div>
-				<dt>Code</dt>
-				<dd>{d.github ? <a href={d.github}>{d.github.replace('https://', '')}</a> : 'Private repository'}</dd>
+		<section class="case__band" aria-labelledby="results-title">
+			<div class="frame">
+				<h2 id="results-title" class="sr-only">Results</h2>
+				<dl class="figures" data-reveal>
+					{
+						d.figures.map((f) => (
+							<div class="figure">
+								<dt class="figure__value">{f.value}</dt>
+								<dd class="figure__label">{f.label}</dd>
+							</div>
+						))
+					}
+				</dl>
+				<p class="case__conditions" data-reveal style="--d:1">Measured on: {d.conditions}</p>
 			</div>
-		</dl>
+		</section>
 
-		{
-			d.media && (
-				<figure class="case__media">
-					<img src={d.media.src} alt={d.media.alt} width={d.media.width} height={d.media.height} loading="lazy" decoding="async" />
-					<figcaption>{d.media.caption}</figcaption>
-				</figure>
-			)
-		}
+		<div class="case__body frame">
+			<dl class="case__meta" data-reveal>
+				<div><dt>Year</dt><dd>{d.year}</dd></div>
+				{d.inspiredBy && <div><dt>Modelled on</dt><dd>{d.inspiredBy}</dd></div>}
+				<div><dt>Built with</dt><dd>{d.stack.join(', ')}</dd></div>
+				<div>
+					<dt>Code</dt>
+					<dd>{d.github ? <a class="textlink" href={d.github}>{d.github.replace('https://', '')}</a> : 'Private repository'}</dd>
+				</div>
+			</dl>
 
-		<div class="prose">
-			<Content />
+			<div class="case__main">
+				{
+					d.media ? (
+						<figure class="case__media" data-reveal>
+							<Media src={d.media.src} poster={d.media.poster} alt={d.media.alt} width={d.media.width} height={d.media.height} eager />
+							<figcaption>{d.media.caption}</figcaption>
+						</figure>
+					) : entry.id === 'orbit' ? (
+						<figure class="case__media" data-reveal>
+							<HubFragment />
+							<figcaption>What an MCP client is offered through Orbit Hub: each app's curated core plus two discovery tools.</figcaption>
+						</figure>
+					) : null
+				}
+
+				<div class="prose">
+					<Content />
+				</div>
+
+				{
+					d.charts.length > 0 && (
+						<div class="case__charts">
+							{d.charts.map((c) => (
+								<figure data-reveal>
+									<img src={c.src} alt={c.alt} width={c.width} height={c.height} loading="lazy" decoding="async" />
+									<figcaption>{c.caption}</figcaption>
+								</figure>
+							))}
+						</div>
+					)
+				}
+			</div>
 		</div>
 
-		{
-			d.charts.length > 0 && (
-				<div class="case__charts">
-					{d.charts.map((c) => (
-						<figure>
-							<img src={c.src} alt={c.alt} width={c.width} height={c.height} loading="lazy" decoding="async" />
-							<figcaption>{c.caption}</figcaption>
-						</figure>
-					))}
-				</div>
-			)
-		}
-
-		<nav class="case__next" aria-label="More projects">
+		<nav class="case__next frame" aria-label="More projects">
 			<a href="/#projects">All projects</a>
 			<a href={`/work/${next.id}/`}>Next: {next.data.title}</a>
 		</nav>

@@ -18,6 +18,13 @@ figures:
   - value: '49 µs'
     label: p99 routing decision time
 conditions: A Kaggle notebook with 2× Tesla T4 GPUs, serving three vLLM replicas of Qwen2.5-1.5B-Instruct, with the router and load generator on the same 4-vCPU VM. Medians of 3 repetitions. Results are relative to round-robin on the same hardware, not production absolutes.
+media:
+  src: /media/cachet/overview.webp
+  poster: /media/cachet/poster.webp
+  alt: Frames from Cachet's explainer film. Three replica panels fill with conversation turns; under round-robin each turn lands on a different replica and is computed from scratch, while Cachet keeps a conversation on the replica that already holds its prefix.
+  caption: From Cachet's explainer film, rendered from an HTML scene file in the repository. Its token counts are illustrative; the measured numbers are below.
+  width: 960
+  height: 540
 charts:
   - src: /media/cachet/ttft-p95-chat.svg
     alt: Grouped bar chart of p95 time to first token on multi-turn chat for four routing policies at three loads. Round-robin climbs from 684 to 3,206 ms; Cachet's scorer stays lowest at 415, 575 and 631 ms.

@@ -8,15 +8,9 @@
 
 export const home = {
 	intro: {
-		role: 'Backend, platform and AI-infrastructure engineer',
-		lede: 'I build backend and infrastructure systems and measure them under load and failure: a cache-aware load balancer for LLM inference, a self-hosted Kubernetes platform with its own OAuth server, account-takeover response and fraud counters.',
+		lede: 'Backend, platform and AI-infrastructure engineer, looking for SDE roles. Final-year B.Tech in Computer Science and Engineering (AI & ML) in Hyderabad, graduating April 2027.',
 		about:
 			'Most projects start from a system a real company wrote about. I rebuild it at a scale I can run on a laptop or a free Kaggle GPU, measure where the simple version fails, then measure the fix, with the conditions written down. Where a number missed its target, the case study says so.',
-		facts: [
-			{ label: 'Studying', value: 'Final-year B.Tech, Computer Science and Engineering (AI & ML), graduating April 2027' },
-			{ label: 'Based in', value: 'Hyderabad, India' },
-			{ label: 'Looking for', value: 'Backend, platform and AI-infrastructure SDE roles' },
-		],
 	},
 
 	experience: [
@@ -87,6 +81,22 @@ export const home = {
 			href: 'https://github.com/Kar6677thik/Hey_Ann',
 		},
 	],
+
+	// The comparison on the home page: p95 time to first token on multi-turn ShareGPT chat,
+	// medians of 3 repetitions, quoted from Cachet's README (session 3 table).
+	compare: {
+		loads: ['0.5×', '0.8×', '1.1×'],
+		baselines: {
+			'round-robin': { name: 'Round-robin', ms: ['684', '1,312', '3,206'] },
+			'least-requests': { name: 'Least-requests', ms: ['569', '787', '893'] },
+		},
+		cachet: ['415', '575', '631'],
+		vsRoundRobin: ['−39.3%', '−56.2%', '−80.3%'],
+	},
+
+	footer: {
+		note: 'Looking for backend, platform and AI-infrastructure SDE roles. Graduating April 2027.',
+	},
 
 	links: [
 		{ name: 'GitHub', href: 'https://github.com/Kar6677thik', note: 'all the public code' },

@@ -25,7 +25,7 @@ src/pages/          home, /work/<slug>, /run, 404
 src/styles/         one stylesheet
 public/media/       demo recordings and charts, from each project's repo or drawn
                     from the numbers in its README
-public/fonts/       Bodoni Moda and Jost, self-hosted (SIL Open Font License)
+public/fonts/       Barlow and Barlow Condensed, self-hosted (SIL Open Font License)
 ```
 
 Rules for contributors are in [CLAUDE.md](CLAUDE.md).

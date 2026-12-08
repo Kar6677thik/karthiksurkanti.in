@@ -1,143 +1,281 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import HubFragment from '../components/HubFragment.astro';
 import { home } from '../data/home';
 
 const featured = (await getCollection('work', (w) => w.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const c = home.compare;
+const last = c.loads.length - 1;
 ---
 
 <Base
 	title="Karthik Surkanti: backend, platform and AI infrastructure"
 	description="Karthik Surkanti builds backend and infrastructure systems and measures them: a KV-cache-aware LLM load balancer, a self-hosted k3s platform with its own OAuth server, account-takeover response and fraud counters."
+	home
 >
-	<section class="intro wrap" aria-labelledby="intro-title">
-		<h1 id="intro-title" class="intro__name">Karthik Surkanti</h1>
-		<p class="intro__role">{home.intro.role}</p>
-		<p class="intro__lede">{home.intro.lede}</p>
-		<dl class="intro__facts">
-			{
-				home.intro.facts.map((f) => (
-					<div>
-						<dt>{f.label}</dt>
-						<dd>{f.value}</dd>
-					</div>
-				))
-			}
-		</dl>
-		<p class="intro__links">
+	<section class="hero frame" aria-labelledby="hero-title">
+		<h1 id="hero-title" class="hero__name lines">
+			<span class="line"><span data-line style="--i:0">Karthik</span></span>
+			<span class="line hero__second"><span data-line style="--i:1">Surkanti</span></span>
+		</h1>
+		<div class="hero__foot">
+			<p class="hero__lede">{home.intro.lede}</p>
 			<a class="btn" href="#projects">See the projects</a>
-			<a class="btn btn--quiet" href="https://github.com/Kar6677thik">GitHub</a>
-		</p>
+		</div>
 	</section>
 
-	<section id="projects" class="sec wrap" aria-labelledby="projects-title">
-		<div class="sec__head">
-			<h2 id="projects-title" class="h-sec">Projects</h2>
-			<p class="sec__note">{home.intro.about}</p>
+	<section id="projects" class="work" aria-labelledby="projects-title">
+		<div class="work__head frame">
+			<h2 id="projects-title" class="h-big" data-reveal>Projects</h2>
+			<p class="work__note" data-reveal style="--d:1">{home.intro.about}</p>
 		</div>
 
-		<ol class="projects">
-			{
-				featured.map((w) => (
-					<li class="project">
-						<article aria-labelledby={`p-${w.id}`}>
-							<header class="project__head">
-								<h3 id={`p-${w.id}`} class="project__title">
-									<a href={`/work/${w.id}/`}>{w.data.title}</a>
-								</h3>
-								<p class="project__kind">
-									{w.data.kind}
-									<span class="project__year">{w.data.year}</span>
+		{
+			featured.map((w, i) => {
+				const d = w.data;
+				return (
+					<article class={`block block--${i + 1}`} aria-labelledby={`p-${w.id}`}>
+						<div class="block__visual" data-reveal>
+							{w.id === 'orbit' ? (
+								<HubFragment />
+							) : d.media ? (
+								<Media src={d.media.src} poster={d.media.poster} alt={d.media.alt} width={d.media.width} height={d.media.height} />
+							) : d.charts[0] ? (
+								<img src={d.charts[0].src} alt={d.charts[0].alt} width={d.charts[0].width} height={d.charts[0].height} loading="lazy" decoding="async" />
+							) : null}
+						</div>
+						<div class="block__cluster">
+							<h3 id={`p-${w.id}`} class="block__title" data-reveal>
+								<a href={`/work/${w.id}/`}>{d.title}</a>
+							</h3>
+							<p class="block__kind" data-reveal style="--d:1">
+								{d.kind}, {d.year}
+							</p>
+							<p class="block__pitch" data-reveal style="--d:1">
+								{d.pitch}
+							</p>
+							{d.status && (
+								<p class="status" data-reveal style="--d:2">
+									{d.status}
 								</p>
-							</header>
-							<p class="project__pitch">{w.data.pitch}</p>
-							{w.data.status && <p class="project__status">{w.data.status}</p>}
-							<dl class="figures">
-								{w.data.figures.map((f) => (
+							)}
+							<dl class="figures" data-reveal style="--d:2">
+								{d.figures.map((f) => (
 									<div class="figure">
 										<dt class="figure__value">{f.value}</dt>
 										<dd class="figure__label">{f.label}</dd>
 									</div>
 								))}
 							</dl>
-							<p class="project__conditions">Measured on: {w.data.conditions}</p>
-							<p class="project__stack">{w.data.stack.join(' · ')}</p>
-							<p class="project__links">
-								<a href={`/work/${w.id}/`}>
-									Read the case study<span class="sr-only">: {w.data.title}</span>
+							<p class="block__conditions" data-reveal style="--d:3">
+								Measured on: {d.conditions}
+							</p>
+							<p class="block__links" data-reveal style="--d:3">
+								<a class="btn btn--small" href={`/work/${w.id}/`}>
+									Case study<span class="sr-only">: {d.title}</span>
 								</a>
-								{w.data.github ? (
-									<a href={w.data.github}>
-										Code on GitHub<span class="sr-only">: {w.data.title}</span>
+								{d.github ? (
+									<a class="textlink" href={d.github}>
+										Code on GitHub<span class="sr-only">: {d.title}</span>
 									</a>
 								) : (
-									<span class="project__private">Code in a private repository</span>
+									<span class="muted">Private repository</span>
 								)}
 							</p>
-						</article>
-					</li>
-				))
-			}
-		</ol>
-	</section>
-
-	<section id="experience" class="sec wrap" aria-labelledby="experience-title">
-		<h2 id="experience-title" class="h-sec">Experience</h2>
-		{
-			home.experience.map((e) => (
-				<article class="job">
-					<header class="job__head">
-						<h3 class="job__org">{e.org}</h3>
-						<p class="job__role">
-							{e.role}
-							<span>{e.period}</span>
-						</p>
-					</header>
-					<ul class="job__bullets">
-						{e.bullets.map((b) => (
-							<li>{b}</li>
-						))}
-					</ul>
-				</article>
-			))
+						</div>
+					</article>
+				);
+			})
 		}
 	</section>
 
-	<section id="achievements" class="sec wrap" aria-labelledby="achievements-title">
-		<h2 id="achievements-title" class="h-sec">Achievements</h2>
-		<ul class="rows">
-			{
-				home.achievements.map((a) => (
-					<li class="row">
-						<h3 class="row__title">{a.title}</h3>
-						<p class="row__text">
-							{a.detail}
-							{a.links.map((l) => (
-								<>
-									{' '}
-									<a href={l.href}>{l.text}</a>
-								</>
-							))}
-						</p>
-					</li>
-				))
-			}
-		</ul>
+	<section class="compare" aria-labelledby="compare-title" data-compare={JSON.stringify(c)}>
+		<div class="compare__head frame">
+			<h2 id="compare-title" class="h-mid" data-reveal>Same chat, two routers</h2>
+			<div class="compare__side" data-reveal style="--d:1">
+				<p>
+					Cachet's p95 time to first token on real multi-turn ShareGPT chat, against the balancers it replaces. Three vLLM replicas on a
+					Kaggle 2× T4 notebook, medians of 3 repetitions.
+				</p>
+			</div>
+		</div>
+		<div class="specimens frame" aria-hidden="true">
+			<div class="specimen">
+				<p class="specimen__num"><span data-base-ms>{c.baselines['round-robin'].ms[last]}</span></p>
+				<p class="specimen__cap"><span data-base-name>{c.baselines['round-robin'].name}</span>, p95 in ms</p>
+			</div>
+			<div class="specimen specimen--cachet">
+				<p class="specimen__num"><span data-cachet-ms>{c.cachet[last]}</span></p>
+				<p class="specimen__cap">Cachet, p95 in ms</p>
+			</div>
+		</div>
+		<div class="compare__bar frame">
+			<div class="controls">
+				<div class="control" role="group" aria-label="Load, as a fraction of round-robin saturation">
+					<span class="control__name">Load</span>
+					{
+						c.loads.map((l, i) => (
+						<button type="button" class="chip" data-load={i} aria-pressed={String(i === last)}>
+							{l}
+						</button>
+						))
+					}
+				</div>
+				<div class="control" role="group" aria-label="Baseline">
+					<span class="control__name">Against</span>
+					{
+						Object.entries(c.baselines).map(([key, b], i) => (
+						<button type="button" class="chip" data-base={key} aria-pressed={String(i === 0)}>
+							{b.name}
+						</button>
+						))
+					}
+				</div>
+			</div>
+			<p class="compare__read" aria-live="polite" data-read>
+				At {c.loads[last]} saturation: round-robin {c.baselines['round-robin'].ms[last]} ms, Cachet {c.cachet[last]} ms p95 ({c.vsRoundRobin[last]}).
+			</p>
+		</div>
 	</section>
 
-	<section id="other" class="sec wrap" aria-labelledby="other-title">
-		<h2 id="other-title" class="h-sec">Other projects</h2>
-		<ul class="rows">
-			{
-				home.other.map((o) => (
-					<li class="row">
-						<h3 class="row__title">
-							<a href={o.href}>{o.name}</a>
-						</h3>
-						<p class="row__text">{o.what}</p>
-					</li>
-				))
-			}
-		</ul>
+	<section id="experience" class="record" aria-labelledby="experience-title">
+		<div class="record__row frame">
+			<div class="record__side">
+				<h2 id="experience-title" class="h-mid" data-reveal>Experience</h2>
+				{
+					home.experience.map((e) => (
+						<dl class="record__facts" data-reveal style="--d:1">
+							<div>
+								<dt>Where</dt>
+								<dd>{e.org}</dd>
+							</div>
+							<div>
+								<dt>Role</dt>
+								<dd>{e.role}</dd>
+							</div>
+							<div>
+								<dt>When</dt>
+								<dd>{e.period}</dd>
+							</div>
+						</dl>
+					))
+				}
+			</div>
+			<div class="record__main">
+				{
+					home.experience.map((e) => (
+						<ul class="record__bullets">
+							{e.bullets.map((b, i) => (
+								<li data-reveal style={`--d:${i + 1}`}>
+									{b}
+								</li>
+							))}
+						</ul>
+					))
+				}
+			</div>
+		</div>
+
+		<div id="achievements" class="record__row frame">
+			<div class="record__side">
+				<h2 class="h-mid" data-reveal>Achievements</h2>
+			</div>
+			<ul class="record__list">
+				{
+					home.achievements.map((a, i) => (
+						<li data-reveal style={`--d:${i + 1}`}>
+							<h3>{a.title}</h3>
+							<p>
+								{a.detail}
+								{a.links.length > 0 && (
+									<span class="record__links">
+										{a.links.map((l) => (
+											<a href={l.href}>{l.text}</a>
+										))}
+									</span>
+								)}
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
 	</section>
+
+	<section id="other" class="others frame" aria-labelledby="other-title">
+		<div class="others__list">
+			<h2 id="other-title" class="h-mid" data-reveal>Other projects</h2>
+			<ul class="rows">
+				{
+					home.other.map((o, i) => (
+						<li class="row" data-reveal style={`--d:${Math.min(i, 4)}`}>
+							<span class="row__left">
+								<a class="row__name" href={o.href}>
+									{o.name}
+								</a>
+								<span class="row__what">{o.what}</span>
+							</span>
+							<span class="row__right">{o.href.startsWith('/') ? 'Case study' : 'GitHub'}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="others__pictures">
+			<figure>
+				<img src="/media/noisecut/poster.webp" alt="NoiseCut's two alerting dashboards during the same alert storm: the naive pipeline fills with notifications, NoiseCut shows a couple of grouped incidents." width="1200" height="1432" loading="lazy" decoding="async" />
+				<figcaption>NoiseCut: the same alert storm through the naive pipeline and through NoiseCut.</figcaption>
+			</figure>
+			<figure>
+				<img src="/media/hey-ann/insights.webp" alt="Hey Ann's insights view: cards done, cycle time, lead time, streak and estimate accuracy over 30 days, above a throughput chart." width="1200" height="510" loading="lazy" decoding="async" />
+				<figcaption>Hey Ann: the insights view of the board Claude and ChatGPT run.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<script>
+		// The comparison: choose a load and a baseline, read the quoted medians.
+		type Data = {
+			loads: string[];
+			baselines: Record<string, { name: string; ms: string[] }>;
+			cachet: string[];
+			vsRoundRobin: string[];
+		};
+		const root = document.querySelector<HTMLElement>('[data-compare]');
+		if (root) {
+			const data: Data = JSON.parse(root.dataset.compare!);
+			let load = data.loads.length - 1;
+			let base = 'round-robin';
+			const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+			const render = () => {
+				const b = data.baselines[base];
+				q('[data-base-name]').textContent = b.name;
+				q('[data-base-ms]').textContent = b.ms[load];
+				q('[data-cachet-ms]').textContent = data.cachet[load];
+				const pct = base === 'round-robin' ? ` (${data.vsRoundRobin[load]})` : '';
+				q('[data-read]').textContent = `At ${data.loads[load]} saturation: ${b.name.toLowerCase()} ${b.ms[load]} ms, Cachet ${data.cachet[load]} ms p95${pct}.`;
+				root.querySelectorAll<HTMLButtonElement>('[data-load]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.load) === load)));
+				root.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.base === base)));
+				root.querySelectorAll<HTMLElement>('.specimen__num span').forEach((s) => {
+					s.classList.remove('is-new');
+					void s.offsetWidth;
+					s.classList.add('is-new');
+				});
+			};
+			root.querySelectorAll<HTMLButtonElement>('[data-load]').forEach((x) =>
+				x.addEventListener('click', () => {
+					load = Number(x.dataset.load);
+					render();
+				}),
+			);
+			root.querySelectorAll<HTMLButtonElement>('[data-base]').forEach((x) =>
+				x.addEventListener('click', () => {
+					base = x.dataset.base!;
+					render();
+				}),
+			);
+		}
+	</script>
 </Base>

@@ -1,19 +1,25 @@
 ---
+// The close on every page: the way to reach the work is the headline.
 import { home } from '../data/home';
 ---
 
 <footer class="foot">
-	<div class="foot__inner wrap">
-		<ul class="foot__links">
-			{
-				home.links.map((l) => (
-					<li>
-						<a href={l.href}>{l.name}</a>
-						<span>{l.note}</span>
-					</li>
-				))
-			}
-		</ul>
-		<p class="foot__legal">© 2026 Karthik Surkanti. Static HTML, normally served from a server at home.</p>
+	<div class="foot__top frame">
+		<p>Karthik Surkanti</p>
+		<p>{home.footer.note}</p>
+		<a href="#main">Back to top</a>
+	</div>
+	<div class="frame">
+		<h2 class="sr-only">Find the work</h2>
+		<a class="foot__contact" href="https://github.com/Kar6677thik">
+			<span>github.com/</span><span>Kar6677thik</span>
+		</a>
+	</div>
+	<div class="foot__meta frame">
+		<p class="foot__links">
+			{home.links.map((l) => <a href={l.href}>{l.name}</a>)}
+		</p>
+		<p>Static HTML, normally served from a server at home</p>
+		<p>Hyderabad, 2026</p>
 	</div>
 </footer>

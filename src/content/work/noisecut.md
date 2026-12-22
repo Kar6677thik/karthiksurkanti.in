@@ -1,6 +1,7 @@
 ---
 title: NoiseCut
-order: 5
+order: 7
+featured: true
 year: '2026'
 kind: Real-time alerting on a stream
 pitch: Real-time business alerting on a Kafka-compatible stream that catches real incidents within seconds and keeps one incident to one message.

@@ -1,25 +1,22 @@
 ---
-// The close on every page: the way to reach the work is the headline.
+// The close on every page. The dots arrive one last time, as a heap; the switch builds the name again.
 import { home } from '../data/home';
 ---
 
-<footer class="foot">
-	<div class="foot__top frame">
-		<p>Karthik Surkanti</p>
-		<p>{home.footer.note}</p>
-		<a href="#main">Back to top</a>
-	</div>
-	<div class="frame">
-		<h2 class="sr-only">Find the work</h2>
-		<a class="foot__contact" href="https://github.com/Kar6677thik">
-			<span>github.com/</span><span>Kar6677thik</span>
-		</a>
-	</div>
-	<div class="foot__meta frame">
-		<p class="foot__links">
-			{home.links.map((l) => <a href={l.href}>{l.name}</a>)}
-		</p>
-		<p>Static HTML, normally served from a server at home</p>
-		<p>Hyderabad, 2026</p>
+<footer class="foot" data-scene="name" data-lines="KARTHIK SURKANTI" data-side="a" data-dot="#14110f">
+	<div class="foot__top" data-pin>
+		<p class="foot__note">{home.footer.note}</p>
+		<ul class="foot__links">
+			{home.links.map((l) => <li><a href={l.href}>{l.name}</a><span>{l.note}</span></li>)}
+		</ul>
+		<div class="foot__arena" data-arena></div>
+		<div class="foot__base">
+			<fieldset class="switch">
+				<legend class="sr-only">The name made of dots</legend>
+				<label><input type="radio" name="foot-side" value="a" checked /><span>Broken</span></label>
+				<label><input type="radio" name="foot-side" value="b" /><span>Fixed</span></label>
+			</fieldset>
+			<p>Karthik Surkanti, Hyderabad, 2026. Static HTML, served from a server at home.</p>
+		</div>
 	</div>
 </footer>

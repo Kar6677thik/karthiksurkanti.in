@@ -8,9 +8,8 @@
 
 export const home = {
 	intro: {
-		lede: 'Backend, platform and AI-infrastructure engineer, looking for SDE roles. Final-year B.Tech in Computer Science and Engineering (AI & ML) in Hyderabad, graduating April 2027.',
-		about:
-			'Most projects start from a system a real company wrote about. I rebuild it at a scale I can run on a laptop or a free Kaggle GPU, measure where the simple version fails, then measure the fix, with the conditions written down. Where a number missed its target, the case study says so.',
+		lede: 'I rebuild real systems small, break them, and measure the fix.',
+		who: 'Backend, platform and AI-infrastructure engineer, looking for SDE roles. Final-year B.Tech in Computer Science and Engineering (AI & ML) in Hyderabad, graduating April 2027.',
 	},
 
 	experience: [
@@ -19,9 +18,9 @@ export const home = {
 			role: 'AI Developer Intern',
 			period: 'Jul 2026 – Oct 2026',
 			bullets: [
-				'Owned the critical path of a greenfield Alarm Intelligence platform in a cross-functional team, from development and component integration to deployment, helping industrial operators triage and prioritize alarms per alarm-management standards.',
-				"Built the data pipeline that brings live data from Azure Data Explorer (ADX) into the backend, and implemented the platform's backend API endpoints and their business logic in C#/.NET with unit and integration tests.",
-				'Integrated the pipeline, backend services and Angular front end into one working system; containerized it with Docker and deployed it to Kubernetes on Microsoft Azure through Azure Pipelines and kubectl over Bastion (details under NDA).',
+				"Owned the critical path of a team's greenfield Alarm Intelligence platform, from development and integration to deployment, helping industrial operators triage and prioritize alarms per alarm-management standards.",
+				'Built the pipeline that brings live data from Azure Data Explorer (ADX) into the backend, and implemented the backend API endpoints and their business logic in C#/.NET with unit and integration tests.',
+				'Integrated the pipeline, backend services and Angular front end into one working system; containerized it with Docker and deployed it to Kubernetes on Azure via Azure Pipelines and kubectl over Bastion (details under NDA).',
 			],
 		},
 	],
@@ -51,13 +50,13 @@ export const home = {
 	// Smaller projects. Ones with a case study link to it; the rest to their repository.
 	other: [
 		{
-			name: 'NoiseCut',
-			what: 'Real-time alerting on a Kafka-compatible stream: 1,110 notifications down to 2 for the same 8 incidents.',
-			href: '/work/noisecut/',
+			name: 'Pitfall',
+			what: "An on-call simulator you can play. It's 02:47 and checkout is failing: read the dashboards, make a change, then rewind and try the other one.",
+			href: 'https://github.com/Kar6677thik/pitfall',
 		},
 		{
 			name: 'Flux',
-			what: "A multi-tenant API gateway whose rate limits hold across instances, and which keeps taking payments when Redis is down.",
+			what: 'A multi-tenant API gateway whose rate limits hold across instances, and which keeps taking payments when Redis is down.',
 			href: '/work/flux/',
 		},
 		{
@@ -67,13 +66,13 @@ export const home = {
 		},
 		{
 			name: 'Kiln',
-			what: 'A pre-fork job server in Python, built from scratch; each milestone recreates and fixes a real production incident.',
+			what: 'A pre-fork job server in Python, built from scratch. Each milestone recreates and fixes a real production incident; in progress.',
 			href: 'https://github.com/Kar6677thik/Kiln',
 		},
 		{
-			name: 'Sift',
-			what: 'Two-stage neural product search: a two-tower retriever and a reranker serving engine. Work in progress, no results yet.',
-			href: 'https://github.com/Kar6677thik/sift',
+			name: 'Socrates',
+			what: 'A quiz platform with spaced repetition, where Claude or ChatGPT writes the questions and goes after my weak spots.',
+			href: 'https://github.com/Kar6677thik/socrates',
 		},
 		{
 			name: 'Hey Ann',
@@ -82,29 +81,18 @@ export const home = {
 		},
 	],
 
-	// The comparison on the home page: p95 time to first token on multi-turn ShareGPT chat,
-	// medians of 3 repetitions, quoted from Cachet's README (session 3 table).
-	compare: {
-		loads: ['0.5×', '0.8×', '1.1×'],
-		baselines: {
-			'round-robin': { name: 'Round-robin', ms: ['684', '1,312', '3,206'] },
-			'least-requests': { name: 'Least-requests', ms: ['569', '787', '893'] },
-		},
-		cachet: ['415', '575', '631'],
-		vsRoundRobin: ['−39.3%', '−56.2%', '−80.3%'],
-	},
-
 	footer: {
-		note: 'Looking for backend, platform and AI-infrastructure SDE roles. Graduating April 2027.',
+		note: 'Looking for SDE roles. Graduating April 2027.',
 	},
 
 	links: [
 		{ name: 'GitHub', href: 'https://github.com/Kar6677thik', note: 'all the public code' },
+		{ name: 'Resume', href: 'https://resume.karthiksurkanti.in/', note: 'one page, PDF' },
 		{ name: 'Handbook', href: 'https://book.karthiksurkanti.in/', note: 'how the home server is run' },
 		{ name: 'What I run', href: '/run/', note: 'the apps on it' },
 	],
 
-	// /run. The server is being reinstalled, so these are described, not claimed live.
+	// /run. Described, not monitored: nothing here claims an app is up right now.
 	running: [
 		{
 			id: 'orbit',

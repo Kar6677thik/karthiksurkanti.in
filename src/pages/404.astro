@@ -3,10 +3,21 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Not found · Karthik Surkanti" description="This page doesn't exist.">
-	<section class="page-head frame" aria-labelledby="nf-title">
-		<h1 id="nf-title" class="page-head__title lines"><span class="line"><span data-line style="--i:0">Not found</span></span></h1>
-		<div class="page-head__side">
-			<p class="page-head__lede">This page doesn't exist. The <a class="textlink" href="/#projects">projects</a> are a better place to start.</p>
+	<section class="hero hero--lost" data-scene="name" data-lines="404" data-side="b" data-dot="#14110f" aria-labelledby="name">
+		<div class="hero__pin" data-pin>
+			<div class="hero__name" data-arena>
+				<h1 id="name"><span>404</span></h1>
+			</div>
+			<div class="hero__foot">
+				<p class="hero__lede">This page doesn't exist. The <a class="textlink" href="/#projects">projects</a> do.</p>
+				<div class="hero__side">
+					<p class="hero__dare" id="dare">It was already broken.</p>
+					<fieldset class="switch" aria-labelledby="dare">
+						<label><input type="radio" name="hero-side" value="a" /><span>Broken</span></label>
+						<label><input type="radio" name="hero-side" value="b" checked /><span>Fixed</span></label>
+					</fieldset>
+				</div>
+			</div>
 		</div>
 	</section>
 </Base>

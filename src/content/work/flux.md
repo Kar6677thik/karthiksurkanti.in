@@ -1,6 +1,6 @@
 ---
 title: Flux
-order: 6
+order: 8
 year: '2026'
 kind: Multi-tenant API gateway
 pitch: A multi-tenant API gateway whose rate limits hold across every instance, and which keeps taking payments when Redis goes down.

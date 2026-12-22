@@ -1,0 +1,94 @@
+---
+// One project, twice: the simple version and the fix. The dots (scripts/dots.ts)
+// act out the numbers; without JavaScript both results are simply printed.
+import type { Scene } from '../data/scenes';
+
+interface Props {
+	id: string;
+	title: string;
+	scene: Scene;
+	github?: string;
+	/** Case pages: one screen, no pinning, and the title is the page's h1. */
+	solo?: boolean;
+}
+const { id, title, scene: s, github, solo = false } = Astro.props;
+const Title = solo ? 'h1' : 'h2';
+const sides = [
+	{ key: 'a', ...s.before },
+	{ key: 'b', ...s.after },
+];
+---
+
+<section
+	id={solo ? undefined : id}
+	class:list={['scene', `scene--${id}`, { 'scene--solo': solo }]}
+	style={`--field:${s.field};--ink:${s.ink}`}
+	aria-labelledby={`${id}-title`}
+	data-scene={s.kind}
+	data-side="a"
+	data-a={s.a}
+	data-b={s.b}
+	data-dot={s.dot}
+	data-accent={s.accent}
+	data-once={solo ? '' : undefined}
+>
+	<div class="scene__pin" data-pin>
+		<div class="scene__head">
+			<Title id={`${id}-title`} class="scene__title">
+				{solo ? title : <a href={`/work/${id}/`}>{title}</a>}
+			</Title>
+			<p class="scene__say">{s.say}</p>
+		</div>
+
+		<div class="scene__arena" data-arena></div>
+
+		<div class="scene__result">
+			<div class="scene__figures">
+				{
+					sides.map((v) => (
+						<p class={`fig fig--${v.key}`} style={`--wide:${v.wide}`}>
+							<strong class="fig__value">{v.value}</strong>
+							<span class="fig__label">
+								<span class="fig__name">{v.name}: </span>
+								{v.label}
+							</span>
+						</p>
+					))
+				}
+			</div>
+			<fieldset class="switch">
+				<legend class="sr-only">{title}: which version to show</legend>
+				{
+					sides.map((v) => (
+						<label>
+							<input type="radio" name={`${id}-side`} value={v.key} checked={v.key === 'a'} />
+							<span>{v.name}</span>
+						</label>
+					))
+				}
+			</fieldset>
+		</div>
+
+		<div class="scene__foot">
+			<p class="scene__unit">{s.unit}</p>
+			<p class="scene__note">{s.note}</p>
+			<p class="scene__links">
+				{
+					!solo && (
+						<a class="button" href={`/work/${id}/`}>
+							Case study<span class="sr-only">: {title}</span>
+						</a>
+					)
+				}
+				{
+					!solo && github && (
+						<a class="textlink" href={github}>
+							Code<span class="sr-only"> for {title}</span>
+						</a>
+					)
+				}
+				<button class="pause" type="button" data-pause>Pause motion</button>
+			</p>
+		</div>
+	</div>
+</section>

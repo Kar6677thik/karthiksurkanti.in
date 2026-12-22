@@ -5,7 +5,6 @@ featured: true
 year: '2026'
 kind: Self-hosted platform, OAuth and MCP gateway
 pitch: A single-node k3s platform for my own apps, with its own OAuth 2.1 server and one MCP gateway that lets Claude reach four apps behind one sign-in.
-status: The home server is offline while it is reinstalled, so Orbit isn't running right now.
 stack: ['.NET 10', 'ASP.NET Core', 'OpenIddict', 'Angular', 'TypeScript', 'k3s', 'Prometheus']
 figures:
   - value: '110+'

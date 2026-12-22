@@ -1,6 +1,6 @@
 ---
 title: Faultline
-order: 7
+order: 9
 year: '2026'
 kind: Testing business rules under failure
 pitch: Tests whether backend business rules survive retries, faults and restarts, judged by the database's real state rather than HTTP status codes.
